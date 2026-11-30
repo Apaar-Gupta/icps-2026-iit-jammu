@@ -15,8 +15,8 @@ export default function Navbar() {
     <nav className="sticky top-0 z-50 w-full bg-[#003f87] text-white shadow-lg shadow-black/20">
       <div className="mx-auto flex h-20 w-full max-w-[1440px] items-center justify-between gap-4 px-4 lg:px-6">
         {/* ================= Left: Logo + Name ================= */}
-        <Link href="/" className="flex shrink-0 items-center gap-3">
-          <div className="relative h-14 w-36 sm:h-16 sm:w-44 shrink-0">
+        <Link href="/" className="flex min-w-0 items-center gap-3">
+          <div className="relative h-14 min-w-0 w-36 sm:h-16 sm:w-44">
             <Image
               src="/images/iit-logo-2.png"
               alt="IIT Jammu Logo"
@@ -34,14 +34,14 @@ export default function Navbar() {
         </Link>
 
         {/* ================= Right: Links + Flag + Toggle ================= */}
-        <div className="flex min-w-0 items-center gap-3 xl:gap-4">
+        <div className="flex shrink-0 items-center gap-3 min-[1440px]:gap-4">
           {/* Desktop navigation */}
           <ul className="hidden xl:flex items-center gap-1">
             {navMenu.map((item) => (
               <li key={item.label} className="relative group">
                 {item.dropdown ? (
                   <>
-                    <button className="flex items-center gap-1 whitespace-nowrap rounded-md px-3 py-2 text-sm font-semibold transition-colors duration-200 hover:bg-[#0052ad]">
+                    <button className="flex items-center gap-1 whitespace-nowrap rounded-md px-2 py-2 text-sm font-semibold transition-colors duration-200 hover:bg-[#0052ad] min-[1440px]:px-3">
                       {item.label}
                       <svg
                         width="10"
@@ -76,7 +76,7 @@ export default function Navbar() {
                 ) : (
                   <a
                     href={item.href}
-                    className="block whitespace-nowrap rounded-md px-3 py-2 text-sm font-semibold transition-colors duration-200 hover:bg-[#0052ad]"
+                    className="block whitespace-nowrap rounded-md px-2 py-2 text-sm font-semibold transition-colors duration-200 hover:bg-[#0052ad] min-[1440px]:px-3"
                   >
                     {item.label}
                   </a>
@@ -93,7 +93,7 @@ export default function Navbar() {
               fill
               unoptimized
               sizes="48px"
-              className="object-cover"
+              className="object-contain"
             />
           </div>
 
